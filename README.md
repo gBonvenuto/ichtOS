@@ -5,11 +5,11 @@ If you are curious about my first attempt, [this is the old repo](https://github
 **Main objective: create a learnable RISC-V Operating System using Zig.**
 
 - [RISC-V](https://en.wikipedia.org/wiki/RISC-V) is a simple and readable ISA. I'm using it for two reasons
-    - Its the ISA I learned in college
-    - Its open, I believe a lot of new hardware will use RISC-V in the future 
+    - It's the ISA I learned in college
+    - It's open, I believe a lot of new hardware will use RISC-V in the future 
     (see [Tenstorrent](https://tenstorrent.com/) as an example).
 - [Zig](https://ziglang.org/) is not a simple language, but it is also very readable
-    - Its safer than C and C++, but doesn't take safety to an extreme like Rust
+    - It's safer than C and C++, but doesn't take safety to an extreme like Rust
     - Its syntax is similar enough to C so that any C developer can easily read Zig
         - And although it has many of C++ features, they don't make the code 
         foreign to an experienced C developer
