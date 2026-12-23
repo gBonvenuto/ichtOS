@@ -20,7 +20,8 @@ If you are curious about my first attempt, [this is the old repo](https://github
 The following objectives can change by adding, removing or changing priority 
 order. But they serve as mile stones for accountability and not losing focus:
 
-- [x] Booting via GRUB and writings Hello World in uart
+- [~] Booting via GRUB and writings Hello World in uart
+    - Not GRUB yet, but i don't think it's a priority
     - [x] `zig build run`
 - [ ] Page Allocator
 - [ ] Malloc
