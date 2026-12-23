@@ -17,7 +17,7 @@ pub fn build(b: *std.Build) void {
             .target = target,
             .optimize = optimize,
             .code_model = .medany,
-            .imports = &.{ },
+            .imports = &.{},
             .link_libc = false,
             .link_libcpp = false,
         }),
@@ -40,14 +40,22 @@ pub fn build(b: *std.Build) void {
     // steps (e.g. a Run step, as we will see in a moment).
     const run_step = b.step("run", "Run the app");
 
-    const run_cmd = b.addRunArtifact(exe);
-    run_step.dependOn(&run_cmd.step);
-
-    run_cmd.step.dependOn(b.getInstallStep());
-
-    if (b.args) |args| {
-        run_cmd.addArgs(args);
-    }
+    // const run_cmd = b.addInstallArtifact(exe);
+    // run_step.dependOn(&run_cmd.step);
+    const qemu_cmd = b.addSystemCommand(&[_][]const u8{
+        "qemu-system-riscv64",
+        "-machine",
+        "virt",
+        "-bios",
+        "none",
+        "-kernel",
+        std.mem.concat(b.allocator, u8, &.{b.install_path, "/bin/ichtOS_2"}) catch unreachable,
+        "-serial",
+        "mon:stdio",
+        "-nographic",
+    });
+    qemu_cmd.step.dependOn(b.getInstallStep());
+    run_step.dependOn(&qemu_cmd.step);
 
     const exe_tests = b.addTest(.{
         .root_module = exe.root_module,
