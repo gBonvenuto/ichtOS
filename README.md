@@ -27,5 +27,4 @@ order. But they serve as mile stones for accountability and not losing focus:
 - [ ] Threads
 
 _I also intend to build a fork of Zig's std so that its Linux features also work
-on my own OS (such as print abstractions and allocators). But it's just an idea
-_
+on my own OS (such as print abstractions and allocators). But it's just an idea_
