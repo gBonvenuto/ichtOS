@@ -20,6 +20,7 @@ pub fn build(b: *std.Build) void {
             .imports = &.{},
             .link_libc = false,
             .link_libcpp = false,
+            .omit_frame_pointer = false,
         }),
     });
     exe.entry = .disabled;

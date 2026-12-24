@@ -11,6 +11,8 @@ SECTIONS {
     .bss : ALIGN(4K) {
         PROVIDE(bss_start = .);
         *(.bss);
+        . = ALIGN(16);
+        PROVIDE(stack_bottom = .);
         . += 4096;
         PROVIDE(stack_top = .);
         . += 4096;

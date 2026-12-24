@@ -17,6 +17,10 @@ start:
     csrw satp, zero
     la sp, stack_top
 
+    # Frame pointer deve ser inicializado com zero no boot
+    # indica ao StackTrace que chegou ao final
+    li fp, 0
+
     la t5, bss_start
     la t6, bss_end
 
