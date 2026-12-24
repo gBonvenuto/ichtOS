@@ -7,7 +7,7 @@ pub fn build(b: *std.Build) void {
         .ofmt = .elf,
     } });
     const optimize = b.standardOptimizeOption(.{
-        .preferred_optimize_mode = .ReleaseFast,
+        .preferred_optimize_mode = .Debug,
     });
 
     const exe = b.addExecutable(.{

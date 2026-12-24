@@ -1,25 +1,15 @@
-const uart: *volatile u8 = @ptrFromInt(0x10000000);
-const uart_lsr: *volatile u8 = @ptrFromInt(0x10000005);
+const std = @import("std");
+const uart = @import("uart/uart.zig");
 
-fn putchar(c: u8) void {
-    while ((uart_lsr.* & 0x20) == 0) {}
-    uart.* = c;
-}
+// Setting up panic
+pub const panic = @import("panic.zig").panic;
 
-fn readchar() u8 {
-    while ((uart_lsr.* & 0x01) == 0) {}
-    return uart.*;
-}
-
-fn print(str: []const u8) void {
-    for (str) |c| {
-        putchar(c);
-    }
-}
+// Setting up log to uart
+pub const std_options: std.Options = .{ .logFn = uart.uartLog};
 
 export fn kmain() callconv(.c) noreturn {
-    print("Hello World!");
-    while (true) {
-        putchar(readchar());
-    }
+    std.log.info("Hello from log {d}", .{100});
+    @panic("Panico!");
+    // while (true) {
+    // }
 }

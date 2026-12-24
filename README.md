@@ -8,7 +8,7 @@ If you are curious about my first attempt, [this is the old repo](https://github
     - It's the ISA I learned in college
     - It's open, I believe a lot of new hardware will use RISC-V in the future 
     (see [Tenstorrent](https://tenstorrent.com/) as an example).
-- [Zig](https://ziglang.org/) is not a simple language, but it is also very readable
+- [Zig](https://ziglang.org/) is not a simple language, but it is very readable
     - It's safer than C and C++, but doesn't take safety to an extreme like Rust
     - Its syntax is similar enough to C so that any C developer can easily read Zig
         - And although it has many of C++ features, they don't make the code 
